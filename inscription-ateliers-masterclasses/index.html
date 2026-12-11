@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261211a">
+<link rel="stylesheet" href="style.css?v=20261211c">
 </head>
 <body>
 
@@ -34,26 +34,36 @@
       coordonnées, on te confirme ta place par e-mail.
     </p>
 
-    <a href="#inscription" class="hero-cta">Je choisis ma séance →</a>
+    <a href="#seances" class="hero-cta">Je choisis ma séance →</a>
   </div>
 </header>
 
 <main>
+  <section class="section section-catalogue" id="seances">
+    <div class="wrap">
+      <h2 class="section-title">Nos ateliers</h2>
+      <p class="section-lead">Choisis ton niveau pour voir les ateliers proposés. Ceux qui ont une date ouverte se réservent en un clic.</p>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtrer par niveau"></div>
+      <div class="vignettes" id="vignettes">
+        <p class="aucune-seance">Chargement des ateliers…</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-form" id="inscription">
     <div class="wrap">
       <div class="form-card">
         <div class="form-head">
           <h2>Je réserve ma place</h2>
-          <p>Séances à venir ouvertes aux inscriptions.</p>
+          <p>Quelques informations et c'est réservé.</p>
         </div>
 
         <form id="seanceForm" novalidate>
 
           <div class="field">
-            <label>Quelle séance ?</label>
-            <div class="seance-liste" id="zoneSeances">
-              <p class="aucune-seance">Chargement des séances…</p>
-            </div>
+            <label>Ta séance</label>
+            <div class="seance-choisie" id="seanceChoisie">Choisis une séance dans la liste ci-dessus.</div>
+            <input type="hidden" id="evenementId" value="">
           </div>
 
           <div class="field-row">
@@ -124,6 +134,6 @@
   <p class="foot-small">© MediBox Antilles-Guyane 2026</p>
 </footer>
 
-<script src="app.js?v=20261211b"></script>
+<script src="app.js?v=20261211c"></script>
 </body>
 </html>

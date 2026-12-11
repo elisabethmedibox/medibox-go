@@ -331,3 +331,33 @@ body.has-fond .section-form {
 .seance-prix { display: block; font-size: .92rem; font-weight: 600; margin-top: 3px; }
 .seance:has(input:checked) { border-color: var(--navy); background: #f1f8fc; }
 .aucune-seance { text-align: center; color: var(--gris); padding: 18px 8px; }
+
+/* ── Vignettes d'ateliers (même esprit que les cartes de la plateforme) ── */
+.section-catalogue { padding-bottom: 20px; }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 26px; }
+.filtre { border: 2px solid #d5e4ee; background: #fff; color: var(--navy); font: inherit; font-weight: 700; padding: 7px 18px; border-radius: 99px; cursor: pointer; }
+.filtre[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vignettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.vig { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(14,74,107,.07); }
+.vig-haut { color: #fff; text-align: center; padding: 14px 10px 12px; }
+.vig-jour { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.vig-date { font-family: 'Barlow Condensed', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.vig-date.avenir { font-size: 1.9rem; }
+.vig-mois { font-size: .85rem; font-weight: 600; opacity: .95; }
+.vig-corps { padding: 14px 16px 12px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.vig-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .04em; padding: 3px 10px; border-radius: 99px; color: #fff; }
+.tag-type { background: #0d9488; }
+.tag-type.masterclasse { background: #f34c4b; }
+.tag-niveau { background: var(--navy); }
+.vig-titre { font-weight: 700; line-height: 1.35; }
+.vig-info { font-size: .88rem; color: var(--gris); }
+.vig-prix { font-size: .92rem; font-weight: 700; color: var(--navy); }
+.vig-pied { padding: 0 16px 16px; }
+.vig-btn { display: block; width: 100%; border: 0; border-radius: 10px; padding: 11px; font: inherit; font-weight: 700; color: #fff; background: var(--corail); cursor: pointer; }
+.vig-btn:hover { background: var(--corail-d); }
+.vig-btn[disabled] { background: #c9d6df; cursor: default; }
+.vig-note { text-align: center; font-size: .86rem; color: var(--gris-l); padding: 10px 0 2px; }
+.seance-choisie { border: 2px dashed #d5e4ee; border-radius: 12px; padding: 12px 14px; color: var(--gris); }
+.seance-choisie.is-choisie { border: 2px solid var(--navy); background: #f1f8fc; color: var(--ink); }
+.seance-choisie strong { display: block; }
