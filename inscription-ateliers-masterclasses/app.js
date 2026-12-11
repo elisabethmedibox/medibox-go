@@ -125,6 +125,10 @@ function vignette(c) {
     corps.appendChild(el('div', 'vig-info', '🕐 ' + horaire));
     if (s.lieu) corps.appendChild(el('div', 'vig-info', '📍 ' + s.lieu));
     corps.appendChild(el('div', 'vig-prix', '💶 ' + prix(s)));
+    if (s.places_restantes != null) {
+      corps.appendChild(el('div', 'vig-info', s.complet ? '🎟️ Complet' :
+        '🎟️ ' + s.places_restantes + (s.places_restantes > 1 ? ' places restantes' : ' place restante')));
+    }
   } else if (c.duree) {
     corps.appendChild(el('div', 'vig-info', '⏱ ' + duree(c.duree)));
   }
@@ -233,9 +237,23 @@ form.addEventListener('submit', async (ev) => {
   }
   form.hidden = true;
   document.getElementById('successBox').hidden = false;
-  document.getElementById('successText').textContent = data.courriel_envoye
-    ? 'Nous te confirmons ta place par e-mail. Un message vient de t\'être envoyé.'
-    : 'Nous te confirmons ta place par e-mail très bientôt.';
+  const texte = document.getElementById('successText');
+  if (data.lien_paiement) {
+    // Les 10 € se règlent tout de suite : la place est confirmée au paiement.
+    texte.textContent = 'Ton inscription est enregistrée. Nous t\'envoyons vers le paiement pour confirmer ta place…';
+    const lien = el('a', 'form-submit', 'Payer ma place');
+    lien.href = data.lien_paiement;
+    lien.style.display = 'block';
+    lien.style.textAlign = 'center';
+    lien.style.textDecoration = 'none';
+    lien.style.marginTop = '14px';
+    texte.parentNode.appendChild(lien);
+    setTimeout(() => { window.location.href = data.lien_paiement; }, 1500);
+  } else {
+    texte.textContent = data.courriel_envoye
+      ? 'Nous te confirmons ta place par e-mail. Un message vient de t\'être envoyé.'
+      : 'Nous te confirmons ta place par e-mail très bientôt.';
+  }
 });
 
 btn.disabled = true;
