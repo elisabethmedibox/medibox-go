@@ -59,14 +59,28 @@ function carte(s) {
   radio.name = 'seance';
   radio.value = s.id;
   radio.disabled = s.complet;
+  radio.dataset.niveaux = (s.niveaux || []).join(',');
+  radio.addEventListener('change', filtrerNiveaux);
   const corps = document.createElement('span');
   corps.appendChild(ligne('seance-nature', s.nature === 'masterclasse' ? 'Masterclasse' : 'Atelier pratique'));
   corps.appendChild(ligne('seance-titre', s.titre));
   corps.appendChild(ligne('seance-quand', quand(s) + (s.lieu ? ' · ' + s.lieu : '')));
+  if (s.niveaux && s.niveaux.length && s.niveaux.length < 5) corps.appendChild(ligne('seance-desc', 'Pour les étudiants de ' + s.niveaux.join(', ')));
   if (s.description) corps.appendChild(ligne('seance-desc', s.description));
   corps.appendChild(ligne('seance-prix', s.complet ? 'Séance complète' : prix(s)));
   label.append(radio, corps);
   return label;
+}
+
+// Ne propose dans le menu que les niveaux auxquels la séance choisie s'adresse.
+function filtrerNiveaux() {
+  const choix = form.querySelector('input[name="seance"]:checked');
+  const ok = choix && choix.dataset.niveaux ? choix.dataset.niveaux.split(',') : null;
+  const select = form.niveau;
+  Array.from(select.options).forEach(o => {
+    o.hidden = o.disabled = !!(ok && o.value && !ok.includes(o.value));
+  });
+  if (select.selectedOptions[0] && select.selectedOptions[0].disabled) select.value = '';
 }
 
 async function charger() {
