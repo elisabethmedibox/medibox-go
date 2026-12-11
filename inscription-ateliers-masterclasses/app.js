@@ -38,10 +38,11 @@ function quand(s) {
 }
 
 function prix(s) {
-  if (s.prix_mention) return s.prix_mention;
-  if (s.prix_centimes === 0) return 'Gratuit';
-  if (s.prix_centimes > 0) return (s.prix_centimes / 100).toLocaleString('fr-FR') + ' €';
-  return 'Tarif communiqué après inscription';
+  let montant = null;
+  if (s.prix_centimes === 0) montant = 'Gratuit';
+  else if (s.prix_centimes > 0) montant = (s.prix_centimes / 100).toLocaleString('fr-FR') + ' €';
+  if (montant && s.prix_mention) return montant + ' · ' + s.prix_mention;
+  return montant || s.prix_mention || 'Tarif communiqué après inscription';
 }
 
 function ligne(classe, texte) {
