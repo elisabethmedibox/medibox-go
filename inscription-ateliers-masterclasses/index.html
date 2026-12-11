@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ateliers et masterclasses MediBox · inscription pour les étudiants de médecine</title>
+<meta name="description" content="Ateliers pratiques et masterclasses MediBox ouverts aux étudiants de P2 à D4, même sans être inscrits à la prépa. Choisis ta séance et réserve ta place.">
+<meta property="og:title" content="Ateliers et masterclasses MediBox · réserve ta place">
+<meta property="og:description" content="Séances ouvertes aux étudiants de P2 à D4, même hors prépa.">
+<meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261211a">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <img src="logo-medibox.png" alt="MediBox Antilles-Guyane" class="hero-logo">
+    <span class="hero-signature">À vos côtés depuis 2022</span>
+
+    <div class="hero-ribbon">Ouvert à tous les étudiants</div>
+
+    <h1 class="hero-title">Ateliers et masterclasses Medi<span class="cor">Box</span></h1>
+
+    <div class="hero-badges">
+      <span class="badge"><span class="badge-emoji">🩺</span> P2 à D4</span>
+      <span class="badge"><span class="badge-emoji">🎟️</span> Sans être inscrit·e à la prépa</span>
+    </div>
+
+    <p class="hero-sub">
+      Nos ateliers pratiques et nos masterclasses accueillent aussi les étudiants
+      qui ne sont pas inscrits à MediBox. Choisis ta séance, laisse-nous tes
+      coordonnées, on te confirme ta place par e-mail.
+    </p>
+
+    <a href="#inscription" class="hero-cta">Je choisis ma séance →</a>
+  </div>
+</header>
+
+<main>
+  <section class="section section-form" id="inscription">
+    <div class="wrap">
+      <div class="form-card">
+        <div class="form-head">
+          <h2>Je réserve ma place</h2>
+          <p>Séances à venir ouvertes aux inscriptions.</p>
+        </div>
+
+        <form id="seanceForm" novalidate>
+
+          <div class="field">
+            <label>Quelle séance ?</label>
+            <div class="seance-liste" id="zoneSeances">
+              <p class="aucune-seance">Chargement des séances…</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="nom">Nom</label>
+              <input type="text" id="nom" name="nom" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="telephone">Téléphone <small>(facultatif)</small></label>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="niveau">Cette année, tu es en :</label>
+              <select id="niveau" name="niveau" required>
+                <option value="">Choisis ton niveau...</option>
+                <option value="P2">P2 · 2e année</option>
+                <option value="D1">D1 · 3e année</option>
+                <option value="D2">D2 · 4e année</option>
+                <option value="D3">D3 · 5e année</option>
+                <option value="D4">D4 · 6e année</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="universite">Ta faculté <small>(facultatif)</small></label>
+              <input type="text" id="universite" name="universite" autocomplete="organization">
+            </div>
+          </div>
+
+          <!-- Anti-spam : champ piège invisible, à laisser vide -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="site">Ne pas remplir</label>
+            <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div id="msg" class="msg"></div>
+
+          <button type="submit" id="btnSubmit" class="form-submit">Je réserve ma place</button>
+          <p class="form-legal">Tes coordonnées servent uniquement à gérer ton inscription et à te recontacter au sujet de MediBox. Elles ne sont jamais revendues.</p>
+        </form>
+
+        <div id="successBox" class="success-box" hidden>
+          <div class="success-emoji">🎉</div>
+          <h2>C'est noté !</h2>
+          <p id="successText">Nous te confirmons ta place par e-mail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="logo-medibox.png" alt="MediBox Antilles-Guyane" class="foot-logo">
+  <p>MediBox Antilles-Guyane · Préparation PASS-LAS et médecine</p>
+  <p class="foot-small">© MediBox Antilles-Guyane 2026</p>
+</footer>
+
+<script src="app.js?v=20261211a"></script>
+</body>
+</html>
